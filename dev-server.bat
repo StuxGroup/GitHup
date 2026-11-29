@@ -8,7 +8,7 @@ REM   --lan           listen on all interfaces so phones/tablets on your network
 REM                   connect (prints the addresses to open); default is 127.0.0.1 only
 REM
 REM Generates 90 days of example data for examples\.githup.yml, builds the
-REM status page from it into .dev\site and serves it with python -m http.server.
+REM status page from it into .dev\site and serves it with python -m githup.devserve (http.server plus an X-Robots-Tag: noindex header).
 REM DEV_MODE is on by default so the page shows the dev-only banner.
 
 set "DIR=%~dp0"
@@ -41,4 +41,4 @@ if "%HOST%"=="0.0.0.0" (
     )
     echo   ^(usually the 192.168.x.x one; allow Python through the firewall if asked^)
 )
-python -m http.server %PORT% --bind %HOST% --directory .dev/site
+python -m githup.devserve %PORT% --bind %HOST% --directory .dev/site
