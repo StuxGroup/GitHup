@@ -36,6 +36,9 @@ on and serves it at `http://127.0.0.1:8000`. Add `--lan` to open it from another
 - New behaviour needs a test in `tests/`, and a config option needs a row in the README's config
   reference.
 
+- **New generated pages go in the one page list.** `sitemap_groups()` in `githup/site.py` feeds both `/sitemap/`
+  and `sitemap.xml`, so add a new page there as well as to `build()`. Pages of a build that isn't live (dev
+  mode) carry `noindex, nofollow`; live pages never do. The tests check both.
 - Brand assets live in `assets/` (`icon.svg`, `logo.svg`, `logo-dark.svg`). The status page
   inlines the icon as `GITHUP_ICON` in `githup/site.py`; keep the two in step. `icon.png`
   (512 × 512) and `social-preview.png` (1280 × 640, uploaded under **Settings → General →
