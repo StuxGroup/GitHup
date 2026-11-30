@@ -7,7 +7,7 @@
 #                   connect (prints the addresses to open); default is 127.0.0.1 only
 #
 # Generates 90 days of example data for examples/.githup.yml, builds the
-# status page from it into .dev/site and serves it with python -m http.server.
+# status page from it into .dev/site and serves it with python -m githup.devserve (http.server plus an X-Robots-Tag: noindex header).
 # DEV_MODE is on by default so the page shows the dev-only banner.
 set -e
 
@@ -47,4 +47,4 @@ cd "$DIR"
 
 echo "GitHup example status page (DEV_MODE=$DEV_MODE) at http://127.0.0.1:$PORT"
 if [ "$HOST" = "0.0.0.0" ]; then lan_urls ""; fi
-"$PY" -m http.server "$PORT" --bind "$HOST" --directory .dev/site
+"$PY" -m githup.devserve "$PORT" --bind "$HOST" --directory .dev/site
