@@ -726,6 +726,8 @@ def head_tags(config, root: str) -> str:
         tags.append(f'<link rel="icon" type="image/png" sizes="192x192" href="{root}icon-192.png{v}">')
     tags.append(f'<link rel="apple-touch-icon" sizes="180x180" href="{root}apple-touch-icon.png{v}">')
     tags.append(f'<link rel="manifest" href="{root}site.webmanifest{v}">')
+    # rel="me": profile sites (Mastodon, fluxer.name...) verify a link by finding one back to them here.
+    tags += [f'<link rel="me" href="{escape(url)}">' for url in site.rel_me]
     return "\n".join(tags)
 
 

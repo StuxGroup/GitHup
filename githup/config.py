@@ -83,6 +83,7 @@ class Site:
     show_urls: bool = True
     copyright: Copyright | None = None
     kat: Kat | None = None
+    rel_me: tuple[str, ...] = ()  # profile URLs linked with rel="me" in every page's head (identity checks)
 
 
 @dataclass(frozen=True)
@@ -365,7 +366,7 @@ def _parse_site(data: Any) -> Site:
         raise ConfigError("site: must be a mapping")
     _check_keys(data, {"name", "description", "logo", "favicon", "cname", "url", "accent", "legal",
                        "changelog", "version", "notice", "footer_links", "live_data", "refresh", "show_urls",
-                       "copyright", "icons", "short_name", "theme_color", "background_color", "kat"}, where)
+                       "copyright", "icons", "short_name", "theme_color", "background_color", "kat", "rel_me"}, where)
     accent = _colour(data, "accent", where, DEFAULT_ACCENT)
     links = []
     raw_links = data.get("footer_links") or []
@@ -380,6 +381,14 @@ def _parse_site(data: Any) -> Site:
         if not label:
             raise ConfigError(f"{lw}: 'label' is required")
         links.append(Link(label, _url(_str(item, "url", lw), lw, "url", required=True)))
+    raw_me = data.get("rel_me") or []
+    if not isinstance(raw_me, list):
+        raise ConfigError("site: 'rel_me' must be a list of URLs")
+    rel_me = []
+    for n, item in enumerate(raw_me, start=1):
+        if not isinstance(item, str) or not item.strip():
+            raise ConfigError(f"site.rel_me[{n}]: must be a URL")
+        rel_me.append(_url(item.strip(), f"site.rel_me[{n}]", "url", required=True))
     cname = _str(data, "cname", where).strip()
     if cname and not re.fullmatch(r"[A-Za-z0-9.-]+\.[A-Za-z]{2,}", cname):
         raise ConfigError(f"site: 'cname' must be a bare domain like status.example.com, got {cname!r}")
@@ -409,6 +418,7 @@ def _parse_site(data: Any) -> Site:
         show_urls=_bool(data, "show_urls", where, True),
         copyright=_parse_copyright(data.get("copyright")),
         kat=_parse_kat(data.get("kat")),
+        rel_me=tuple(dict.fromkeys(rel_me)),
     )
 
 
