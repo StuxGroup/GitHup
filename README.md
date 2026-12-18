@@ -196,6 +196,7 @@ never pass silently.
 | `favicon` | | URL of a PNG icon that replaces the 32 and 192 px icon links; the rest of the [favicon set](#favicons-and-link-previews) always comes from `icons` or the GitHup defaults |
 | `icons` | | Folder (relative to the config file) with your own `favicon.ico`, `apple-touch-icon.png`, `icon-32.png`, `icon-192.png`, `icon-512.png` and `icon-maskable-512.png` |
 | `short_name` | the name | `short_name` in `site.webmanifest` |
+| `rel_me` | | List of profile URLs, each written as `<link rel="me">` in every page's head, so sites like Mastodon or fluxer.name can verify that the status page is yours |
 | `theme_color` | `accent` | Browser UI colour (`theme-color` meta tag and manifest) |
 | `background_color` | `#ffffff` | Manifest background colour (Android splash screen) |
 | `cname` | empty | Custom domain, written to `CNAME` on `gh-pages`. If empty, an existing `CNAME` is kept |

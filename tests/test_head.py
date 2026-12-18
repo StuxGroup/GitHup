@@ -124,6 +124,22 @@ class HeadTests(TempDirCase):
             }, rel)
             self.assertIn("manifest-src 'self'", html)
 
+    def test_rel_me_links_on_every_page(self):
+        urls = ["https://fluxer.name/acme", "https://social.example/@acme?x=1&y=2"]
+        c = conf(LEGAL, cname="status.acme.test", rel_me=urls + [urls[0]])
+        self.assertEqual(c.site.rel_me, tuple(urls))  # duplicates dropped, order kept
+        out = self.build(c)
+        for rel in self.pages(out):
+            p = _Head()
+            p.feed((out / rel).read_text(encoding="utf-8"))
+            self.assertEqual([l["href"] for l in p.links if l.get("rel") == "me"], urls, rel)
+        self.assertNotIn('rel="me"', (self.build(conf()) / "index.html").read_text(encoding="utf-8"))
+
+    def test_rel_me_validation(self):
+        for bad in ("https://one.example", ["not a url"], [""], [3], ["javascript:alert(1)"]):
+            with self.assertRaises(cfg.ConfigError, msg=bad):
+                conf(rel_me=bad)
+
     def test_cache_buster_follows_the_icons(self):
         icons = self.tmp / "brand"
         icons.mkdir()

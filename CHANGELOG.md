@@ -5,6 +5,14 @@ All notable changes to GitHup are documented here. GitHup follows [Date Versioni
 (1.12.3 was the last). The floating `v1` tag is a compatibility channel, not a version: it always points at
 the newest release, and a breaking change would start `v2`.
 
+## v26.12.18
+
+### Added
+
+- `site.rel_me`: a list of profile URLs, each written as `<link rel="me" href="...">` in the head of every
+  generated page (status page, legal pages, sitemap, 404), so profile sites such as Mastodon or fluxer.name
+  can verify the status page links back to them. Each entry must be an http(s) URL; duplicates are dropped
+
 ## v26.11.29
 
 ### Added
